@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="560" viewBox="0 0 560 560">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#39FF14"/><stop offset="0.5" stop-color="#00E5FF"/><stop offset="1" stop-color="#FF2E88"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#141414"/><stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <style>
+      text{font-family:'Fira Code',Consolas,monospace;fill:#EDEDED;text-anchor:middle}
+      .k{fill:#39FF14;font-weight:700}
+      .p{fill:#FF2E88;font-weight:700}
+      .c{fill:#00E5FF}
+    </style>
+  </defs>
+  <circle cx="280" cy="280" r="262" fill="url(#bg)"/>
+  <g>
+    <circle cx="280" cy="280" r="268" fill="none" stroke="url(#g)" stroke-width="5" stroke-dasharray="40 14" stroke-linecap="round"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 280 280" to="360 280 280" dur="14s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <circle cx="280" cy="280" r="250" fill="none" stroke="#FF2E88" stroke-width="1.5" stroke-dasharray="3 9" opacity="0.8"/>
+    <animateTransform attributeName="transform" type="rotate" from="360 280 280" to="0 280 280" dur="22s" repeatCount="indefinite"/>
+  </g>
+  <circle cx="280" cy="280" r="240" fill="none" stroke="url(#g)" stroke-width="1" opacity="0.5">
+    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="280" y="98" font-size="13" class="c">mayuri@neural-core ~ $ whoami</text>
+  <text x="280" y="140" font-size="34" font-weight="800" fill="url(#g)" style="fill:url(#g)">MAYURI PHAD</text>
+  <text x="280" y="172" font-size="15" class="k">Assistant System Engineer (AI/ML) @ TCS</text>
+  <text x="280" y="196" font-size="13">Sep 2026 - Present · prev. AI/ML Intern @ TCS</text>
+
+  <text x="280" y="236" font-size="13"><tspan class="p">focus</tspan> RAG · Agentic AI · LLM Apps · CV · NLP</text>
+  <text x="280" y="264" font-size="13"><tspan class="p">genai</tspan> LangChain · LangGraph · AutoGen · Vector DBs</text>
+  <text x="280" y="292" font-size="13"><tspan class="p">ml</tspan> PyTorch · TensorFlow · Keras · scikit-learn · OpenCV</text>
+  <text x="280" y="320" font-size="13"><tspan class="p">stack</tspan> FastAPI · React · Node.js · TypeScript · MongoDB</text>
+
+  <text x="280" y="360" font-size="13"><tspan class="k">3x IEEE</tspan> published · CV · NLP · Transfer Learning</text>
+  <text x="280" y="386" font-size="13"><tspan class="k">B.Tech IT</tspan> VIIT Pune · CGPA 8.4</text>
+  <text x="280" y="420" font-size="13" class="c">now building: enterprise RAG + AI agents</text>
+  <text x="280" y="456" font-size="12" class="p">📍 Pune, India</text>
+  <text x="280" y="478" font-size="13" class="k">█<animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></text>
+</svg>
