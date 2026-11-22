@@ -1,9 +1,4 @@
 <p align="center">
-  Curious by nature, builder by default. AI/ML engineer at TCS building RAG apps and agentic workflows.<br/>
-  4x published researcher (IEEE, Springer) turning machine-learning ideas into reliable products.
-</p>
-
-<p align="center">
   <img src="./assets/profile-card.svg" width="640" alt="Mayuri Phad · Assistant System Engineer (AI/ML) @ TCS" />
 </p>
 
