@@ -1,10 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="888" height="282" viewBox="0 0 888 282">
-<style>text{font-family:"Roboto Mono",Consolas,"Courier New",monospace;font-size:17px;fill:#f4f1ea}</style>
-<rect x="1" y="1" width="886" height="280" rx="14" fill="#0a0a0a" stroke="#32313b" stroke-width="2"/>
-<text x="36" y="62" style="font-family:'Bricolage Grotesque','Segoe UI',sans-serif;font-size:32px;font-weight:700">Hi, I'm Mayuri Phad</text>
-<text x="36" y="111.0" xml:space="preserve"><tspan fill="#78dfff" font-weight="700">mayuri@neural-core</tspan><tspan fill="#969b97"> -------------------------------------------------------------</tspan></text>
-<text x="36" y="141" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Role:</tspan><tspan fill="#969b97"> ............................... </tspan><tspan>Assistant System Engineer (AI/ML) @ TCS</tspan></text>
-<text x="36" y="171" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Location:</tspan><tspan fill="#969b97"> ....................................................... </tspan><tspan>Pune, India</tspan></text>
-<text x="36" y="201" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Building:</tspan><tspan fill="#969b97"> ............................................ </tspan><tspan>RAG apps and AI agents</tspan></text>
-<text x="36" y="231" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Merged fixes:</tspan><tspan fill="#969b97"> ...................... </tspan><tspan>PyTorch Lightning, Qdrant, OpenInference</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title description">
+  <title id="title">Hi, I'm Mayuri Phad</title>
+  <desc id="description">Circular terminal-style profile card with Mayuri's role, location, current projects, and open-source contributions.</desc>
+  <style>
+    text { font-family: "Roboto Mono", Consolas, "Courier New", monospace; fill: #f4f1ea; text-anchor: middle; }
+    .heading { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; font-size: 36px; font-weight: 700; }
+    .prompt { font-size: 18px; font-weight: 700; fill: #78dfff; }
+    .label { font-size: 17px; font-weight: 700; fill: #b79aff; }
+    .value { font-size: 20px; }
+  </style>
+
+  <circle cx="320" cy="320" r="318" fill="#0a0a0a" stroke="#32313b" stroke-width="2"/>
+  <text x="320" y="140" class="heading">Hi, I'm Mayuri Phad</text>
+  <path d="M133 172h72 M435 172h72" fill="none" stroke="#969b97" stroke-dasharray="4 4"/>
+  <text x="320" y="178" class="prompt">mayuri@neural-core</text>
+
+  <text x="320" y="233" class="label">Role:</text>
+  <text x="320" y="262" class="value">Assistant System Engineer (AI/ML) @ TCS</text>
+  <text x="320" y="306" class="label">Location:</text>
+  <text x="320" y="335" class="value">Pune, India</text>
+  <text x="320" y="379" class="label">Building:</text>
+  <text x="320" y="408" class="value">RAG apps and AI agents</text>
+  <text x="320" y="452" class="label">Merged fixes:</text>
+  <text x="320" y="481" class="value">PyTorch Lightning, Qdrant, OpenInference</text>
 </svg>
