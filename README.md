@@ -1,7 +1,5 @@
 <p align="center">
-  <a href="https://github.com/search?q=is%3Apr+is%3Amerged+is%3Apublic+author%3Amayuriphad&amp;type=pullrequests">
-    <img src="./assets/profile-card.svg" width="640" alt="Mayuri Phad, Assistant System Engineer (AI/ML) at TCS in Pune, India. Building RAG apps and AI agents. View my merged open-source fixes." />
-  </a>
+  <img src="./assets/profile-card.svg" width="640" alt="Mayuri Phad · Assistant System Engineer (AI/ML) @ TCS" />
 </p>
 
 <p align="center">
