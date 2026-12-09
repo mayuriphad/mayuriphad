@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1060" viewBox="-88 -184 1060 1060" role="img" aria-labelledby="profile-title">
-<title id="profile-title">Mayuri Phad | AI/ML profile</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="888" height="888" viewBox="0 -93 888 888">
 <style>text{font-family:"Roboto Mono",Consolas,"Courier New",monospace;font-size:17px;fill:#f4f1ea}</style>
-<circle cx="442" cy="346" r="528" fill="#0a0a0a" stroke="#32313b" stroke-width="2"/>
+<rect x="1" y="-92" width="886" height="886" rx="14" fill="#0a0a0a" stroke="#32313b" stroke-width="2"/>
 <text x="36" y="62" style="font-family:'Bricolage Grotesque','Segoe UI',sans-serif;font-size:32px;font-weight:700">Hi, I'm Mayuri Phad</text>
 <text x="36" y="111.0" xml:space="preserve"><tspan fill="#78dfff" font-weight="700">mayuri@neural-core</tspan><tspan fill="#969b97"> -------------------------------------------------------------</tspan></text>
 <text x="36" y="141.0" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Role:</tspan><tspan fill="#969b97"> ...................................... </tspan><tspan>Assistant System Engineer (AI/ML)</tspan></text>
