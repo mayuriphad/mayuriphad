@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/profile-card-square.svg" width="800" alt="Hi, I am Mayuri Phad, Assistant System Engineer (AI/ML) at TCS in India. My npm and PyPI packages are linked below." />
+  <img src="./assets/profile-card-square.svg" width="800" alt="Hi, I am Mayuri Phad, Assistant System Engineer (AI/ML) at TCS in Pune, India. I work on RAG, agentic AI, computer vision and NLP. I have published four papers. My npm and PyPI packages are linked below." />
 </p>
 
 <details>
