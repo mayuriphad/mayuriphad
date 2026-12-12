@@ -1,34 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="888" height="888" viewBox="0 0 888 888">
-<style>text{font-family:"Roboto Mono",Consolas,"Courier New",monospace;font-size:17px;fill:#f4f1ea}</style>
-<rect x="1" y="1" width="886" height="886" fill="#0a0a0a" stroke="#32313b" stroke-width="2"/>
-<text x="36" y="62" style="font-family:'Bricolage Grotesque','Segoe UI',sans-serif;font-size:32px;font-weight:700">Hi, I'm Mayuri Phad</text>
-<text x="36" y="100" xml:space="preserve"><tspan fill="#78dfff" font-weight="700">mayuri@neural-core</tspan><tspan fill="#969b97"> -------------------------------------------------------------</tspan></text>
-<text x="36" y="125" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Role:</tspan><tspan fill="#969b97"> ...................................... </tspan><tspan>Assistant System Engineer (AI/ML)</tspan></text>
-<text x="36" y="150" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Current:</tspan><tspan fill="#969b97"> ................. </tspan><tspan>Tata Consultancy Services (TCS), Sep 2026 - Present</tspan></text>
-<text x="36" y="175" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Previous:</tspan><tspan fill="#969b97"> ............................ </tspan><tspan>AI/ML Intern @ TCS, Mar 2026 - Aug 2026</tspan></text>
-<text x="36" y="200" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Education:</tspan><tspan fill="#969b97"> ................................... </tspan><tspan>B.Tech IT, VIIT Pune (CGPA 8.4)</tspan></text>
-<text x="36" y="225" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Focus:</tspan><tspan fill="#969b97"> ..................... </tspan><tspan>[RAG, Agentic AI, LLM Apps, Computer Vision, NLP]</tspan></text>
-<text x="36" y="250" xml:space="preserve"><tspan fill="#969b97">- </tspan><tspan fill="#b79aff" font-weight="700">Stack</tspan><tspan fill="#969b97"> ------------------------------------------------------------------------</tspan></text>
-<text x="36" y="275" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Languages:</tspan><tspan fill="#969b97"> .................... </tspan><tspan>Python, Java, C++, SQL, JavaScript, TypeScript</tspan></text>
-<text x="36" y="300" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">ML &amp; DL:</tspan><tspan fill="#969b97"> ................... </tspan><tspan>TensorFlow, Keras, PyTorch, Scikit-learn, XGBoost</tspan></text>
-<text x="36" y="325" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Deep Learning:</tspan><tspan fill="#969b97"> .......... </tspan><tspan>CNN, RNN, Transfer Learning, Computer Vision, OpenCV</tspan></text>
-<text x="36" y="350" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">GenAI &amp; NLP:</tspan><tspan fill="#969b97"> ............. </tspan><tspan>LangChain, LangGraph, Hugging Face, RAG, Vector DBs</tspan></text>
-<text x="36" y="375" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Data Science:</tspan><tspan fill="#969b97"> ........................ </tspan><tspan>Pandas, NumPy, Matplotlib, Seaborn, EDA</tspan></text>
-<text x="36" y="400" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Web &amp; APIs:</tspan><tspan fill="#969b97"> ............... </tspan><tspan>FastAPI, Flask, Streamlit, React, Next.js, Node.js</tspan></text>
-<text x="36" y="425" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Tools &amp; Cloud:</tspan><tspan fill="#969b97"> ............ </tspan><tspan>Git, Docker, AWS, Jupyter, Postman, MongoDB, MySQL</tspan></text>
-<text x="36" y="450" xml:space="preserve"><tspan fill="#969b97">- </tspan><tspan fill="#b79aff" font-weight="700">Research</tspan><tspan fill="#969b97"> ---------------------------------------------------------------------</tspan></text>
-<text x="36" y="475" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Papers:</tspan><tspan fill="#969b97"> .............................. </tspan><tspan>4 published (3x IEEE, 1x Springer LNNS)</tspan></text>
-<text x="36" y="500" xml:space="preserve"><tspan fill="#969b97">- </tspan><tspan fill="#b79aff" font-weight="700">Status</tspan><tspan fill="#969b97"> -----------------------------------------------------------------------</tspan></text>
-<text x="36" y="525" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Building:</tspan><tspan fill="#969b97"> ................ </tspan><tspan>RAG apps on enterprise knowledge, agentic workflows</tspan></text>
-<text x="36" y="550" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">Location:</tspan><tspan fill="#969b97"> ........................................................ </tspan><tspan>Pune, India</tspan></text>
-<text x="36" y="580" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">npm</tspan><tspan fill="#969b97"> ........................................................... </tspan><tspan>env-strict-guard</tspan></text>
-<text x="36" y="605" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> .............................................................. </tspan><tspan>fetch-race-guard</tspan></text>
-<text x="36" y="630" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> .................................................................. </tspan><tspan>shrink-image</tspan></text>
-<text x="36" y="655" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> ................................................... </tspan><tspan>@mayuriphad/web-input-tools</tspan></text>
-<text x="36" y="680" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> ................................................ </tspan><tspan>@mayuriphad/vite-build-refresh</tspan></text>
-<text x="36" y="705" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700">PyPI</tspan><tspan fill="#969b97"> ...................................................... </tspan><tspan>data-pipeline-doctor</tspan></text>
-<text x="36" y="730" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> ..................................................................... </tspan><tspan>md-mailer</tspan></text>
-<text x="36" y="755" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> ............................................................. </tspan><tspan>ml-project-doctor</tspan></text>
-<text x="36" y="780" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> .............................................................. </tspan><tspan>npm2py-inspector</tspan></text>
-<text x="36" y="805" xml:space="preserve"><tspan fill="#969b97">. </tspan><tspan fill="#b79aff" font-weight="700"></tspan><tspan fill="#969b97"> ................................................................ </tspan><tspan>quick-mock-api</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-labelledby="title">
+<title id="title">Mayuri Phad | Profile and packages</title>
+<style>text{font:18px Consolas,monospace;fill:#edf2fa}.dots{fill:#8793a4}.value{fill:#82caff}.heading{font:600 38px system-ui,sans-serif}</style>
+<rect width="800" height="800" fill="#0d1117"/>
+<text x="36" y="82" class="heading">Hi, I'm Mayuri Phad</text>
+<text x="36" y="157" xml:space="preserve">Assistant System Engineer (AI/ML) <tspan class="dots">.........................</tspan> <tspan class="value">@TCS</tspan></text>
+<text x="36" y="195" xml:space="preserve">Location <tspan class="dots">...........................................</tspan> <tspan class="value">Pune, India</tspan></text>
+<text x="36" y="285" xml:space="preserve">npm <tspan class="dots">...........................................</tspan> <tspan class="value">env-strict-guard</tspan></text>
+<text x="36" y="325" xml:space="preserve">npm <tspan class="dots">...........................................</tspan> <tspan class="value">fetch-race-guard</tspan></text>
+<text x="36" y="365" xml:space="preserve">npm <tspan class="dots">...............................................</tspan> <tspan class="value">shrink-image</tspan></text>
+<text x="36" y="405" xml:space="preserve">npm <tspan class="dots">................................</tspan> <tspan class="value">@mayuriphad/web-input-tools</tspan></text>
+<text x="36" y="445" xml:space="preserve">npm <tspan class="dots">.............................</tspan> <tspan class="value">@mayuriphad/vite-build-refresh</tspan></text>
+<text x="36" y="527" xml:space="preserve">PyPI <tspan class="dots">......................................</tspan> <tspan class="value">data-pipeline-doctor</tspan></text>
+<text x="36" y="567" xml:space="preserve">PyPI <tspan class="dots">.................................................</tspan> <tspan class="value">md-mailer</tspan></text>
+<text x="36" y="607" xml:space="preserve">PyPI <tspan class="dots">.........................................</tspan> <tspan class="value">ml-project-doctor</tspan></text>
+<text x="36" y="647" xml:space="preserve">PyPI <tspan class="dots">..........................................</tspan> <tspan class="value">npm2py-inspector</tspan></text>
+<text x="36" y="687" xml:space="preserve">PyPI <tspan class="dots">............................................</tspan> <tspan class="value">quick-mock-api</tspan></text>
 </svg>
