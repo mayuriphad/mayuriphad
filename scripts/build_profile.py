@@ -138,19 +138,19 @@ for i,(lab,v,c) in enumerate((('npm',DN,PK),('PyPI',DP,CY))):
     y=962+i*34;bw=max(6,round(230*v/max(DN,DP,1)));vs=f'{v:,}'
     o.append(t(X+16,y,lab,FG)+f'<rect x="{X+74}" y="{y-13}" width="230" height="14" fill="#1d1b26"/><rect x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="{c}"/><rect class="glint" {D(i*.8)} x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="#fff" opacity="0"/>'+t(X+PW-16-len(vs)*A,y,vs,FG))
 css.append('.glint{animation:glint 3.2s ease-in-out infinite}@keyframes glint{0%,60%,100%{opacity:0}30%{opacity:.35}}')
-# galaxy: one twinkling star per repository
+# galaxy: a few large stars above the names of the most starred repositories
 def star(x,y,r,c,d,cls='st'): return f'<path class="{cls}" {D(d)} d="M{x:.0f} {y-r:.1f}l{r*.25:.2f} {r*.75:.2f} {r*.75:.2f} {r*.25:.2f}-{r*.75:.2f} {r*.25:.2f}-{r*.25:.2f} {r*.75:.2f}-{r*.25:.2f}-{r*.75:.2f}-{r*.75:.2f}-{r*.25:.2f} {r*.75:.2f}-{r*.25:.2f}z" fill="{c}"/>'
 def gem(x,y,r,c,d,cls='gem'): return f'<g class="{cls}" {D(d)}><path d="M{x-r:.1f} {y-r*.3:.1f}L{x-r*.5:.1f} {y-r:.1f}H{x+r*.5:.1f}L{x+r:.1f} {y-r*.3:.1f}L{x:.1f} {y+r:.1f}z" fill="{c}"/><path d="M{x-r*.5:.1f} {y-r:.1f}L{x-r*.35:.1f} {y-r*.3:.1f}L{x:.1f} {y+r:.1f}L{x+r*.35:.1f} {y-r*.3:.1f}L{x+r*.5:.1f} {y-r:.1f}M{x-r:.1f} {y-r*.3:.1f}H{x+r:.1f}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1"/></g>'
 HUES=(VIO,CY,PK,CR);stars=[]
-for i,name in enumerate(NAMES):
-    h=hashlib.sha256(name.encode()).digest() # position depends only on the name, so stars never jump
-    c=HUES[h[4]%4];d=-h[5]/50
-    stars.append(star(PX+12+(h[0]*256+h[1])%(PW-24),884+(h[2]*256+h[3])%92,3+h[6]%4,c,d))
-o.append(t(PX+16,870,'each star is a repo I helped',"#a5a9b3",9,' class="s"')+''.join(stars))
+big=lambda x,y,txt,fill,adv: t(x,y,txt,fill,adv,f' style="font-size:{adv/.6:.1f}px"')
+for i,name in enumerate(NAMES[:21]):
+    h=hashlib.sha256(name.encode()).digest() # one star per grid cell, nudged by the name, so none overlap
+    stars.append(star(PX+38+i%7*54+h[0]%25-12,900+i//7*30+h[1]%13-6,6+h[2]%5,HUES[h[4]%4],-h[5]/50))
+o.append(big(PX+16,874,'Open source repos I helped',FG,13.2)+''.join(stars))
 top=NAMES[:5];T=len(top)*3
 for i,name in enumerate(top):
-    lab=name if len(name)<=40 else name[:39]+'~'
-    o.append(f'<g class="top" {D(i*3-T if i else -T)}{"" if i==0 else ' opacity="0"'}>'+t(PX+PW/2-len(lab)*4.5,1006,lab,FG,9,' class="s"')+'</g>')
+    adv=min(13.2,(PW-32)/len(name))
+    o.append(f'<g class="top" {D(i*3-T if i else -T)}{"" if i==0 else ' opacity="0"'}>'+big(PX+PW/2-len(name)*adv/2,1004,name,CY,adv)+'</g>')
 css.append(f'.top{{animation:top {T}s linear infinite}}@keyframes top{{0%{{opacity:1}}{90/len(top):.1f}%{{opacity:1}}{100/len(top):.1f}%,96%{{opacity:0}}100%{{opacity:1}}}}')
 css.append('.gem{transform-box:fill-box;transform-origin:center;animation:gem 3.6s ease-in-out infinite}@keyframes gem{0%,100%{transform:none}50%{transform:translateY(-6px) scale(1.2)}}')
 # notable repositories by GitHub stars, rounded down so small changes do not cause commits
