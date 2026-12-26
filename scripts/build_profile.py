@@ -70,7 +70,7 @@ def rule(y,label,d):
     x=X+(len(label)+1)*A
     o.append(t(X,y,label,CY,extra=' font-weight="700"')+f'<path d="M{x:.0f} {y-6}H{R:.0f}" stroke="{LINE}"/><path class="comet" {D(d)} pathLength="100" d="M{x:.0f} {y-6}H{R:.0f}" stroke="{CY}" stroke-width="2"/>')
 # tagline: typed, held, erased; starts fully typed so a paused image still reads
-ph=["teaching machines to think, lowkey","my RAG actually reads the docs","my agents have agents. we're chill","attention is all I need. and wifi","merged PRs are my love language","touch grass, then git push"]
+ph=["low latency, high aura", "teaching machines to think, lowkey", "my agents have agents. we're chill", "in my agentic era", "no thoughts, just tensors", "my neural net has main character energy", "ctrl + c, ctrl + vibe", "merged PRs are my love language", "it's giving artificial intelligence"]
 L=[len(p)*A for p in ph]
 o.append('<g clip-path="url(#tag)">'+''.join(t(X,130,p,'#a5a9b3',extra=f' class="p{i}"'+(' opacity="0"' if i else '')) for i,p in enumerate(ph))+f'<g class="cover"><rect x="{X}" y="108" width="640" height="32" fill="{BG}"/><rect class="cur" x="{X+8}" y="114" width="10" height="20" fill="{PK}"/></g></g>')
 N=len(ph);SEG=100/N;T=N*4.5 # each line: hold, erase, then the next one types in
