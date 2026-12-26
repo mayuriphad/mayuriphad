@@ -25,7 +25,7 @@ def merged_prs():
         cur=d['pageInfo']['endCursor']
     # never publish an empty result over a good card
     if not d['issueCount']: raise SystemExit('No merged PRs returned, keeping the current card')
-    return d['issueCount'],sorted(repos,key=lambda r:(-repos[r],r))
+    return d['issueCount'],sorted(repos.items(),key=lambda r:(-r[1],r[0]))
 def downloads():
     """Return last-month downloads per package, refreshed once a day.
 
@@ -53,7 +53,7 @@ def downloads():
             if reg=='pypi': time.sleep(.5)
     with open(path,'w',encoding='utf-8',newline='\n') as f: f.write(json.dumps(new,indent=1)+'\n')
     return new
-PRS,NAMES=merged_prs();REPOS=len(NAMES)
+PRS,RANKED=merged_prs();NAMES=[r for r,_ in RANKED];REPOS=len(NAMES)
 DL=downloads();DN,DP=sum(DL['npm'].values()),sum(DL['pypi'].values())
 print('merged PRs',PRS,'repos',REPOS)
 A=11.4;X=40;COLS=71;W=COLS*A;R=X+W
@@ -138,30 +138,39 @@ for i,(lab,v,c) in enumerate((('npm',DN,PK),('PyPI',DP,CY))):
     y=962+i*34;bw=max(6,round(230*v/max(DN,DP,1)));vs=f'{v:,}'
     o.append(t(X+16,y,lab,FG)+f'<rect x="{X+74}" y="{y-13}" width="230" height="14" fill="#1d1b26"/><rect x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="{c}"/><rect class="glint" {D(i*.8)} x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="#fff" opacity="0"/>'+t(X+PW-16-len(vs)*A,y,vs,FG))
 css.append('.glint{animation:glint 3.2s ease-in-out infinite}@keyframes glint{0%,60%,100%{opacity:0}30%{opacity:.35}}')
-# galaxy: one twinkling star per repository, diamonds for the most starred ones
+# galaxy: one twinkling star per repository
 def star(x,y,r,c,d,cls='st'): return f'<path class="{cls}" {D(d)} d="M{x:.0f} {y-r:.1f}l{r*.25:.2f} {r*.75:.2f} {r*.75:.2f} {r*.25:.2f}-{r*.75:.2f} {r*.25:.2f}-{r*.25:.2f} {r*.75:.2f}-{r*.25:.2f}-{r*.75:.2f}-{r*.75:.2f}-{r*.25:.2f} {r*.75:.2f}-{r*.25:.2f}z" fill="{c}"/>'
 def gem(x,y,r,c,d,cls='gem'): return f'<g class="{cls}" {D(d)}><path d="M{x-r:.1f} {y-r*.3:.1f}L{x-r*.5:.1f} {y-r:.1f}H{x+r*.5:.1f}L{x+r:.1f} {y-r*.3:.1f}L{x:.1f} {y+r:.1f}z" fill="{c}"/><path d="M{x-r*.5:.1f} {y-r:.1f}L{x-r*.35:.1f} {y-r*.3:.1f}L{x:.1f} {y+r:.1f}L{x+r*.35:.1f} {y-r*.3:.1f}L{x+r*.5:.1f} {y-r:.1f}M{x-r:.1f} {y-r*.3:.1f}H{x+r:.1f}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1"/></g>'
-HUES=(VIO,CY,PK,CR);GEMS=8;gems=[];stars=[]
+HUES=(VIO,CY,PK,CR);stars=[]
 for i,name in enumerate(NAMES):
     h=hashlib.sha256(name.encode()).digest() # position depends only on the name, so stars never jump
     c=HUES[h[4]%4];d=-h[5]/50
-    if i<GEMS: gems.append(gem(PX+36+i*(PW-72)/(GEMS-1),918+(-20,14,-6,24,-24,10,-14,20)[i],10,c,d))
-    else: stars.append(star(PX+12+(h[0]*256+h[1])%(PW-24),884+(h[2]*256+h[3])%92,3+h[6]%4,c,d))
-o.append(t(PX+16,870,'each star is a repo I helped',"#a5a9b3",9,' class="s"')+''.join(stars)+''.join(gems))
+    stars.append(star(PX+12+(h[0]*256+h[1])%(PW-24),884+(h[2]*256+h[3])%92,3+h[6]%4,c,d))
+o.append(t(PX+16,870,'each star is a repo I helped',"#a5a9b3",9,' class="s"')+''.join(stars))
 top=NAMES[:5];T=len(top)*3
 for i,name in enumerate(top):
     lab=name if len(name)<=40 else name[:39]+'~'
     o.append(f'<g class="top" {D(i*3-T if i else -T)}{"" if i==0 else ' opacity="0"'}>'+t(PX+PW/2-len(lab)*4.5,1006,lab,FG,9,' class="s"')+'</g>')
 css.append(f'.top{{animation:top {T}s linear infinite}}@keyframes top{{0%{{opacity:1}}{90/len(top):.1f}%{{opacity:1}}{100/len(top):.1f}%,96%{{opacity:0}}100%{{opacity:1}}}}')
 css.append('.gem{transform-box:fill-box;transform-origin:center;animation:gem 3.6s ease-in-out infinite}@keyframes gem{0%,100%{transform:none}50%{transform:translateY(-6px) scale(1.2)}}')
+# notable repositories by GitHub stars, rounded down so small changes do not cause commits
+rule(1056,'Notable Contributions',3)
+x=0;g=''
+for i,(name,n) in enumerate(RANKED[:12]):
+    c=HUES[i%4];k=f'{n//1000}k' if n>=1000 else str(n);tw=len(k)*A;w=tw+len(name)*A+76
+    g+=f'<rect x="{x+1:.1f}" y="1074" width="{w:.1f}" height="40" fill="#15141b" stroke="{LINE}"/>{star(x+21,1094,9,c,-i*.4,"tws")}{t(x+36,1100,k,c)}{t(x+tw+56,1100,name,FG)}'
+    x+=w+12
+o.append(f'<g clip-path="url(#belt3)"><g transform="translate({X})"><g class="b3">{g}<g transform="translate({x:.1f})">{g}</g></g></g></g>')
+css.append(f'.b3{{animation:b3 64s linear infinite}}@keyframes b3{{from{{transform:translateX({-x:.1f}px)}}to{{transform:none}}}}.tws{{transform-box:fill-box;transform-origin:center;animation:tws 3s ease-in-out infinite}}@keyframes tws{{50%{{transform:rotate(90deg) scale(1.25)}}}}')
+o.append(f'<rect x="{X}" y="1072" width="24" height="44" fill="url(#fl)"/><rect x="{R-50:.0f}" y="1072" width="51" height="44" fill="url(#fr)"/>')
 # extra sky: header sparkles, drifting diamonds and a shooting star
-o.append(''.join(star(x,y,r,HUES[i%4],-i*.45) for i,(x,y,r) in enumerate([(486,34,5),(520,74,6),(598,38,4),(600,92,5),(660,82,7),(690,40,5),(716,104,5),(742,62,7),(782,36,6),(806,84,5),(836,68,5),(536,112,4),(640,140,5),(720,150,4),(80,1048,5),(190,1066,4),(300,1044,6),(410,1062,4),(520,1046,5),(630,1064,5),(730,1046,6),(820,1062,4)])))
+o.append(''.join(star(x,y,r,HUES[i%4],-i*.45) for i,(x,y,r) in enumerate([(486,34,5),(520,74,6),(598,38,4),(600,92,5),(660,82,7),(690,40,5),(716,104,5),(742,62,7),(782,36,6),(806,84,5),(836,68,5),(536,112,4),(640,140,5),(720,150,4),(80,1142,5),(190,1160,4),(300,1138,6),(410,1156,4),(520,1140,5),(630,1158,5),(730,1140,6),(820,1156,4)])))
 o.append(''.join(gem(x,y,r,c,-i*.8) for i,(x,y,r,c) in enumerate([(572,84,8,CY),(690,126,7,VIO),(760,96,7,PK),(500,54,6,PK)])))
-o.append(''.join(gem(x,1034,6,HUES[i%4],-i*1.1,'fall') for i,x in enumerate((130,250,360,470,580,690,790))))
+o.append(''.join(gem(x,1128,6,HUES[i%4],-i*1.1,'fall') for i,x in enumerate((130,250,360,470,580,690,790))))
 css.append('.fall{animation:fall 6s linear infinite}@keyframes fall{0%{opacity:0;transform:none}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(44px)}}')
 o.append(f'<path class="shoot" d="M470 24l44 16" stroke="{FG}" stroke-width="2" stroke-linecap="round" opacity="0"/>')
 css.append('.shoot{animation:shoot 7s ease-in infinite}@keyframes shoot{0%,70%{opacity:0;transform:none}74%{opacity:1}88%,100%{opacity:0;transform:translate(250px,91px)}}')
-GY=1088
+GY=1182
 S=.4 # size of the cats; each group shrinks toward its own ground line
 small=lambda x,y,g:f'<g transform="translate({x*(1-S):.2f} {y*(1-S):.2f}) scale({S})">{g}</g>'
 o.append(t(X,GY+8,'.'*COLS,MUT))
@@ -185,21 +194,21 @@ RM='@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
 MONO='font-family:"Roboto Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace'
 G=f'<linearGradient id="g"><stop class="c1" stop-color="{VIO}"/><stop class="c2" offset="1" stop-color="{CY}"/></linearGradient>'
 fade=lambda i,a,b:f'<linearGradient id="{i}"><stop stop-color="{BG}" stop-opacity="{a}"/><stop offset="1" stop-color="{BG}" stop-opacity="{b}"/></linearGradient>'
-svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="888" height="1114" viewBox="0 0 888 1114" role="img" aria-labelledby="t">
+svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="888" height="1208" viewBox="0 0 888 1208" role="img" aria-labelledby="t">
 <title id="t">Mayuri Phad, Assistant System Engineer (AI/ML) at Tata Consultancy Services</title>
 <style>text{{{MONO};font-size:19px}}.s{{font-size:15px}}.n{{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:46px;font-weight:700;letter-spacing:-1px}}
 '''+'\n'.join(css)+f'''
 {RM}</style>
-<defs>{G}{fade("fl",1,0)}{fade("fr",0,1)}<clipPath id="tag"><rect x="{X}" y="106" width="640" height="36"/></clipPath><clipPath id="belt"><rect x="{X}" y="414" width="{W:.1f}" height="92"/></clipPath><clipPath id="belt2"><rect x="{X}" y="562" width="{W:.1f}" height="44"/></clipPath><clipPath id="card"><rect x="2" y="1024" width="884" height="88"/></clipPath></defs>
-<rect x="1" y="1" width="886" height="1112" fill="{BG}" stroke="{LINE}" stroke-width="2"/>
+<defs>{G}{fade("fl",1,0)}{fade("fr",0,1)}<clipPath id="tag"><rect x="{X}" y="106" width="640" height="36"/></clipPath><clipPath id="belt"><rect x="{X}" y="414" width="{W:.1f}" height="92"/></clipPath><clipPath id="belt3"><rect x="{X}" y="1072" width="{W:.1f}" height="44"/></clipPath><clipPath id="belt2"><rect x="{X}" y="562" width="{W:.1f}" height="44"/></clipPath><clipPath id="card"><rect x="2" y="1118" width="884" height="88"/></clipPath></defs>
+<rect x="1" y="1" width="886" height="1206" fill="{BG}" stroke="{LINE}" stroke-width="2"/>
 <rect width="888" height="5" fill="url(#g)"/>
 <text class="n" x="38" y="92" fill="url(#g)">Hi, I'm Mayuri Phad</text>
 '''+'\n'.join(o)+'\n</svg>\n'
 open('assets/profile-animated.svg','w',encoding='utf-8',newline='\n').write(svg)
-icons=dict(linkedin=('LinkedIn',px(0,8,5,14,VIO)+px(0,0,5,5,VIO)+px(9,8,5,14,VIO)+px(14,8,7,5,VIO)+px(18,11,5,11,VIO)))
+icons=dict(linkedin=('LinkedIn',px(0,8,5,14,VIO)+px(0,0,5,5,VIO)+px(9,8,5,14,VIO)+px(14,8,7,5,VIO)+px(18,11,5,11,VIO)),email=('Email',f'<path d="M1 3h22v17H1zl11 9 11-9" fill="none" stroke="{PK}" stroke-width="3"/>'),portfolio=('Portfolio',f'<g fill="none" stroke="{CY}" stroke-width="2.5"><circle cx="11" cy="11" r="10"/><ellipse cx="11" cy="11" rx="4.5" ry="10"/><path d="M1 11h20"/></g>'))
 for i,(k_,(lab,g)) in enumerate(icons.items()):
-    w=round(len(lab)*A+76);c=VIO
+    w=round(len(lab)*A+76);c=(VIO,PK,CY)[i]
     open(f'assets/btn-{k_}.svg','w',encoding='utf-8',newline='\n').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="48" viewBox="0 0 {w} 48" role="img" aria-label="{lab}"><style>text{{{MONO};font-size:19px;font-weight:700}}.run{{stroke-dasharray:22 78;animation:run 4s linear infinite}}@keyframes run{{to{{stroke-dashoffset:-100}}}}.i{{animation:i 2.4s ease-in-out {i*.3:.1f}s infinite}}@keyframes i{{0%,50%,100%{{transform:none}}25%{{transform:translateY(-4px)}}}}{RM}</style><rect x="1" y="1" width="{w-2}" height="46" fill="{BG}" stroke="{LINE}" stroke-width="2"/><rect class="run" pathLength="100" x="1" y="1" width="{w-2}" height="46" fill="none" stroke="{c}" stroke-width="2"/><g transform="translate(20 13)"><g class="i">{g}</g></g>{t(56,30,lab,FG)}</svg>\n')
-alt=f"Mayuri Phad, Assistant System Engineer (AI/ML) at Tata Consultancy Services, Pune, India. B.Tech IT, VIIT Pune. Stack: Python, Java, C++, SQL, TypeScript, PyTorch, TensorFlow, Scikit-learn, OpenCV, LangChain, LangGraph, Hugging Face, vector databases, FastAPI, Next.js, Docker, AWS. {PRS} merged open source pull requests across {REPOS} repositories. npm packages: {", ".join(NPM)}. PyPI packages: {", ".join(PYPI)}. {DN+DP:,} package downloads in the last month, mirrors included. {PAPERS} research papers (3 IEEE, 1 Springer)."
-url=dict(linkedin='https://www.linkedin.com/in/mayuriphad/')
+alt=f"Mayuri Phad, Assistant System Engineer (AI/ML) at Tata Consultancy Services, Pune, India. B.Tech IT, VIIT Pune. Stack: Python, Java, C++, SQL, TypeScript, PyTorch, TensorFlow, Scikit-learn, OpenCV, LangChain, LangGraph, Hugging Face, vector databases, FastAPI, Next.js, Docker, AWS. {PRS} merged open source pull requests across {REPOS} repositories, including {", ".join(NAMES[:12])}. npm packages: {", ".join(NPM)}. PyPI packages: {", ".join(PYPI)}. {DN+DP:,} package downloads in the last month, mirrors included. {PAPERS} research papers (3 IEEE, 1 Springer)."
+url=dict(linkedin='https://www.linkedin.com/in/mayuriphad/',email='mailto:mayuriphad5@gmail.com',portfolio='https://mayuri.tech')
 open('README.md','w',encoding='utf-8',newline='\n').write(f'<p align="center">\n  <img src="./assets/profile-animated.svg" width="640" alt="{alt}" />\n</p>\n\n<p align="center">\n'+'&nbsp;&nbsp;\n'.join(f'  <a href="{url[k_]}"><img src="./assets/btn-{k_}.svg" alt="{v[0]}" height="40" /></a>' for k_,v in icons.items())+'\n</p>\n')
