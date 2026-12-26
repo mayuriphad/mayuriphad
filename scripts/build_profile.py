@@ -126,33 +126,19 @@ css.append('.num{animation:num 3s ease-in-out infinite}@keyframes num{50%{transf
 body=["...........F..F.","F..........FFFF.","F.........FFKFFK","F.........FFFFNF",".F........FFFFFF",".FFFFFFFFFFFFFF.","..FFFFFFFFFFFF..","..FFFFFFFFFFF...","..FFFFFFFFFFF..."]
 kc=dict(F='#ffb884',K='#2b2140',N='#ff7fa6')
 legs=[["..FF.FF.FF.FF...","..F..F...F..F..."],["...FF.FF.FF.FF..","....F..F..F...F."]]
-# activity: monthly downloads and a tower of merged PRs per month
+# activity: monthly downloads
 rule(826,'Activity',2.5)
-PW=399;PX=X+W-PW
-for x,c,d in ((X,PK,0),(PX,VIO,-2.5)):
-    o.append(f'<rect x="{x:.1f}" y="844" width="{PW}" height="176" fill="#121118" stroke="{LINE}"/><rect class="run" {D(d)} pathLength="100" x="{x:.1f}" y="844" width="{PW}" height="176" fill="none" stroke="{c}" stroke-width="2"/>')
+PW=W;BW=round(PW-170)
+o.append(f'<rect x="{X}" y="844" width="{PW:.1f}" height="176" fill="#121118" stroke="{LINE}"/><rect class="run" pathLength="100" x="{X}" y="844" width="{PW:.1f}" height="176" fill="none" stroke="{PK}" stroke-width="2"/>')
 o.append(f'<g class="num"><text class="n" x="{X+15}" y="894" fill="{PK}">{DN+DP:,}</text></g>'+t(X+16,922,'downloads last month, with mirrors',"#a5a9b3",9,' class="s"'))
 o.append(f'<path d="M{X+PW-62} 892v12h40v-12" fill="none" stroke="{CR}" stroke-width="4"/><path class="drop" d="M{X+PW-42} 860v24m-10-10l10 10 10-10" fill="none" stroke="{PK}" stroke-width="4"/>')
 css.append('.drop{animation:drop 1.8s ease-in infinite}@keyframes drop{0%{opacity:0;transform:translateY(-8px)}30%{opacity:1}75%{opacity:1;transform:translateY(6px)}100%{opacity:0;transform:translateY(8px)}}')
 for i,(lab,v,c) in enumerate((('npm',DN,PK),('PyPI',DP,CY))):
-    y=962+i*34;bw=max(6,round(230*v/max(DN,DP,1)));vs=f'{v:,}'
-    o.append(t(X+16,y,lab,FG)+f'<rect x="{X+74}" y="{y-13}" width="230" height="14" fill="#1d1b26"/><rect x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="{c}"/><rect class="glint" {D(i*.8)} x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="#fff" opacity="0"/>'+t(X+PW-16-len(vs)*A,y,vs,FG))
+    y=962+i*34;bw=max(6,round(BW*v/max(DN,DP,1)));vs=f'{v:,}'
+    o.append(t(X+16,y,lab,FG)+f'<rect x="{X+74}" y="{y-13}" width="{BW}" height="14" fill="#1d1b26"/><rect x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="{c}"/><rect class="glint" {D(i*.8)} x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="#fff" opacity="0"/>'+t(X+PW-16-len(vs)*A,y,vs,FG))
 css.append('.glint{animation:glint 3.2s ease-in-out infinite}@keyframes glint{0%,60%,100%{opacity:0}30%{opacity:.35}}')
-# galaxy: a few large stars above the names of the most starred repositories
 def star(x,y,r,c,d,cls='st'): return f'<path class="{cls}" {D(d)} d="M{x:.0f} {y-r:.1f}l{r*.25:.2f} {r*.75:.2f} {r*.75:.2f} {r*.25:.2f}-{r*.75:.2f} {r*.25:.2f}-{r*.25:.2f} {r*.75:.2f}-{r*.25:.2f}-{r*.75:.2f}-{r*.75:.2f}-{r*.25:.2f} {r*.75:.2f}-{r*.25:.2f}z" fill="{c}"/>'
-def gem(x,y,r,c,d,cls='gem'): return f'<g class="{cls}" {D(d)}><path d="M{x-r:.1f} {y-r*.3:.1f}L{x-r*.5:.1f} {y-r:.1f}H{x+r*.5:.1f}L{x+r:.1f} {y-r*.3:.1f}L{x:.1f} {y+r:.1f}z" fill="{c}"/><path d="M{x-r*.5:.1f} {y-r:.1f}L{x-r*.35:.1f} {y-r*.3:.1f}L{x:.1f} {y+r:.1f}L{x+r*.35:.1f} {y-r*.3:.1f}L{x+r*.5:.1f} {y-r:.1f}M{x-r:.1f} {y-r*.3:.1f}H{x+r:.1f}" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1"/></g>'
-HUES=(VIO,CY,PK,CR);stars=[]
-big=lambda x,y,txt,fill,adv: t(x,y,txt,fill,adv,f' style="font-size:{adv/.6:.1f}px"')
-for i,name in enumerate(NAMES[:21]):
-    h=hashlib.sha256(name.encode()).digest() # one star per grid cell, nudged by the name, so none overlap
-    stars.append(star(PX+38+i%7*54+h[0]%25-12,900+i//7*30+h[1]%13-6,6+h[2]%5,HUES[h[4]%4],-h[5]/50))
-o.append(big(PX+16,874,'Open source repos I helped',FG,13.2)+''.join(stars))
-top=NAMES[:5];T=len(top)*3
-for i,name in enumerate(top):
-    adv=min(13.2,(PW-32)/len(name))
-    o.append(f'<g class="top" {D(i*3-T if i else -T)}{"" if i==0 else ' opacity="0"'}>'+big(PX+PW/2-len(name)*adv/2,1004,name,CY,adv)+'</g>')
-css.append(f'.top{{animation:top {T}s linear infinite}}@keyframes top{{0%{{opacity:1}}{90/len(top):.1f}%{{opacity:1}}{100/len(top):.1f}%,96%{{opacity:0}}100%{{opacity:1}}}}')
-css.append('.gem{transform-box:fill-box;transform-origin:center;animation:gem 3.6s ease-in-out infinite}@keyframes gem{0%,100%{transform:none}50%{transform:translateY(-6px) scale(1.2)}}')
+HUES=(VIO,CY,PK,CR)
 # notable repositories by GitHub stars, rounded down so small changes do not cause commits
 rule(1056,'Notable Contributions',3)
 x=0;g=''
@@ -163,11 +149,8 @@ for i,(name,n) in enumerate(RANKED[:12]):
 o.append(f'<g clip-path="url(#belt3)"><g transform="translate({X})"><g class="b3">{g}<g transform="translate({x:.1f})">{g}</g></g></g></g>')
 css.append(f'.b3{{animation:b3 64s linear infinite}}@keyframes b3{{from{{transform:translateX({-x:.1f}px)}}to{{transform:none}}}}.tws{{transform-box:fill-box;transform-origin:center;animation:tws 3s ease-in-out infinite}}@keyframes tws{{50%{{transform:rotate(90deg) scale(1.25)}}}}')
 o.append(f'<rect x="{X}" y="1072" width="24" height="44" fill="url(#fl)"/><rect x="{R-50:.0f}" y="1072" width="51" height="44" fill="url(#fr)"/>')
-# extra sky: header sparkles, drifting diamonds and a shooting star
+# extra sky: sparkles and a shooting star
 o.append(''.join(star(x,y,r,HUES[i%4],-i*.45) for i,(x,y,r) in enumerate([(486,34,5),(520,74,6),(598,38,4),(600,92,5),(660,82,7),(690,40,5),(716,104,5),(742,62,7),(782,36,6),(806,84,5),(836,68,5),(536,112,4),(640,140,5),(720,150,4),(80,1142,5),(190,1160,4),(300,1138,6),(410,1156,4),(520,1140,5),(630,1158,5),(730,1140,6),(820,1156,4)])))
-o.append(''.join(gem(x,y,r,c,-i*.8) for i,(x,y,r,c) in enumerate([(572,84,8,CY),(690,126,7,VIO),(760,96,7,PK),(500,54,6,PK)])))
-o.append(''.join(gem(x,1128,6,HUES[i%4],-i*1.1,'fall') for i,x in enumerate((130,250,360,470,580,690,790))))
-css.append('.fall{animation:fall 6s linear infinite}@keyframes fall{0%{opacity:0;transform:none}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateY(44px)}}')
 o.append(f'<path class="shoot" d="M470 24l44 16" stroke="{FG}" stroke-width="2" stroke-linecap="round" opacity="0"/>')
 css.append('.shoot{animation:shoot 7s ease-in infinite}@keyframes shoot{0%,70%{opacity:0;transform:none}74%{opacity:1}88%,100%{opacity:0;transform:translate(250px,91px)}}')
 GY=1182
