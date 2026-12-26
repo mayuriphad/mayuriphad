@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/profile-card-v2.svg" width="640" alt="Mayuri Phad · Assistant System Engineer (AI/ML) @ TCS" />
+  <img src="./assets/profile-card-cat.svg" width="640" alt="Mayuri Phad · Assistant System Engineer (AI/ML) @ TCS" />
 </p>
 
 <p align="center">
