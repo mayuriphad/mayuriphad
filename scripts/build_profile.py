@@ -2,17 +2,18 @@
 
 Run locally with GH_TOKEN set, or let .github/workflows/update-profile.yml run it.
 """
-import json,os,re,urllib.request
+import collections,datetime,json,os,re,time,urllib.request
 from html import escape as e
 USER='mayuriphad'
 # Packages and papers have no reliable public count API: edit these lists after a release.
 NPM=['env-strict-guard','fetch-race-guard','shrink-image','web-input-tools','vite-build-refresh']
 PYPI=['data-pipeline-doctor','md-mailer','ml-project-doctor','npm2py-inspector','quick-mock-api']
 PAPERS=4
-QUERY='query($q:String!,$c:String){search(query:$q,type:ISSUE,first:100,after:$c){issueCount pageInfo{hasNextPage endCursor} nodes{... on PullRequest{repository{nameWithOwner}}}}}'
+SCOPED={'web-input-tools','vite-build-refresh'} # published as @mayuriphad/<name>
+QUERY='query($q:String!,$c:String){search(query:$q,type:ISSUE,first:100,after:$c){issueCount pageInfo{hasNextPage endCursor} nodes{... on PullRequest{mergedAt repository{nameWithOwner}}}}}'
 def merged_prs():
-    """Return (merged PR count, distinct repo count) outside the user's own repos."""
-    repos=set();cur=None
+    """Return (merged PR count, distinct repo count, merges per month) outside the user's own repos."""
+    months=collections.Counter();repos=set();cur=None
     while True:
         body=json.dumps({'query':QUERY,'variables':{'q':f'author:{USER} is:pr is:merged is:public -user:{USER}','c':cur}}).encode()
         req=urllib.request.Request('https://api.github.com/graphql',body,{'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/json','User-Agent':'profile-card'})
@@ -20,12 +21,39 @@ def merged_prs():
         if res.get('errors'): raise SystemExit(f"GitHub API error: {res['errors']}")
         d=res['data']['search']
         repos|={x['repository']['nameWithOwner'] for x in d['nodes']}
+        months.update(x['mergedAt'][:7] for x in d['nodes'])
         if not d['pageInfo']['hasNextPage']: break
         cur=d['pageInfo']['endCursor']
     # never publish an empty result over a good card
     if not d['issueCount']: raise SystemExit('No merged PRs returned, keeping the current card')
-    return d['issueCount'],len(repos)
-PRS,REPOS=merged_prs()
+    return d['issueCount'],len(repos),months
+def downloads():
+    """Return last-month downloads per package, refreshed once a day.
+
+    A package whose API call fails keeps its last known value and is retried next run.
+    """
+    path='assets/downloads.json';today=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    try:
+        with open(path,encoding='utf-8') as f: old=json.load(f)
+    except FileNotFoundError: old={'day':'','npm':{},'pypi':{}}
+    if old['day']==today: return old
+    new={'day':today,'npm':{},'pypi':{}}
+    for reg,names in (('npm',NPM),('pypi',PYPI)):
+        for name in names:
+            full=f'@{USER}/{name}' if name in SCOPED else name
+            url=f'https://api.npmjs.org/downloads/point/last-month/{full}' if reg=='npm' else f'https://pypistats.org/api/packages/{name}/recent'
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'profile-card'}),timeout=8) as r: d=json.load(r)
+                new[reg][name]=d['downloads'] if reg=='npm' else d['data']['last_month']
+            except (OSError,ValueError,KeyError) as err:
+                print('download count unavailable:',name,err)
+                new['day']=old['day']
+                if name in old[reg]: new[reg][name]=old[reg][name]
+            if reg=='pypi': time.sleep(.5)
+    with open(path,'w',encoding='utf-8',newline='\n') as f: f.write(json.dumps(new,indent=1)+'\n')
+    return new
+PRS,REPOS,MONTHS=merged_prs()
+DL=downloads();DN,DP=sum(DL['npm'].values()),sum(DL['pypi'].values())
 print('merged PRs',PRS,'repos',REPOS)
 A=11.4;X=40;COLS=71;W=COLS*A;R=X+W
 BG,FG,MUT,LINE='#0a0a0a','#f4f1ea','#5f6470','#32313b'
@@ -97,7 +125,25 @@ css.append('.num{animation:num 3s ease-in-out infinite}@keyframes num{50%{transf
 body=["...........F..F.","F..........FFFF.","F.........FFKFFK","F.........FFFFNF",".F........FFFFFF",".FFFFFFFFFFFFFF.","..FFFFFFFFFFFF..","..FFFFFFFFFFF...","..FFFFFFFFFFF..."]
 kc=dict(F='#ffb884',K='#2b2140',N='#ff7fa6')
 legs=[["..FF.FF.FF.FF...","..F..F...F..F..."],["...FF.FF.FF.FF..","....F..F..F...F."]]
-GY=862
+# activity: monthly downloads and a tower of merged PRs per month
+rule(826,'Activity',2.5)
+PW=399;PX=X+W-PW
+for x,c,d in ((X,PK,0),(PX,VIO,-2.5)):
+    o.append(f'<rect x="{x:.1f}" y="844" width="{PW}" height="176" fill="#121118" stroke="{LINE}"/><rect class="run" {D(d)} pathLength="100" x="{x:.1f}" y="844" width="{PW}" height="176" fill="none" stroke="{c}" stroke-width="2"/>')
+o.append(f'<g class="num"><text class="n" x="{X+15}" y="894" fill="{PK}">{DN+DP:,}</text></g>'+t(X+16,922,'downloads in the last month',"#a5a9b3",9,' class="s"'))
+o.append(f'<path d="M{X+PW-62} 892v12h40v-12" fill="none" stroke="{CR}" stroke-width="4"/><path class="drop" d="M{X+PW-42} 860v24m-10-10l10 10 10-10" fill="none" stroke="{PK}" stroke-width="4"/>')
+css.append('.drop{animation:drop 1.8s ease-in infinite}@keyframes drop{0%{opacity:0;transform:translateY(-8px)}30%{opacity:1}75%{opacity:1;transform:translateY(6px)}100%{opacity:0;transform:translateY(8px)}}')
+for i,(lab,v,c) in enumerate((('npm',DN,PK),('PyPI',DP,CY))):
+    y=962+i*34;bw=max(6,round(230*v/max(DN,DP,1)));vs=f'{v:,}'
+    o.append(t(X+16,y,lab,FG)+f'<rect x="{X+74}" y="{y-13}" width="230" height="14" fill="#1d1b26"/><rect x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="{c}"/><rect class="glint" {D(i*.8)} x="{X+74}" y="{y-13}" width="{bw}" height="14" fill="#fff" opacity="0"/>'+t(X+PW-16-len(vs)*A,y,vs,FG))
+css.append('.glint{animation:glint 3.2s ease-in-out infinite}@keyframes glint{0%,60%,100%{opacity:0}30%{opacity:.35}}')
+o.append(t(PX+16,870,'merged PRs by month',"#a5a9b3",9,' class="s"'))
+ms=sorted(MONTHS)[-6:];top=max(MONTHS[m] for m in ms);step=(PW-32)/len(ms)
+for i,m in enumerate(ms):
+    v=MONTHS[m];cells=max(1,round(9*v/top));cx=PX+16+step*(i+.5);c=(VIO,CY,PK)[i%3];lab=datetime.date(2000,int(m[5:]),1).strftime('%b');vs=str(v)
+    o.append(''.join(f'<rect class="cell" {D(j*.12+i*.25)} x="{cx-17:.1f}" y="{986-j*10}" width="34" height="8" fill="{c}"/>' for j in range(cells))+t(cx-len(lab)*4.5,1011,lab,'#a5a9b3',9,' class="s"')+t(cx-len(vs)*4.5,979-(cells-1)*10,vs,FG,9,' class="s"'))
+css.append('.cell{animation:cell 3s ease-in-out infinite}@keyframes cell{0%,40%,100%{opacity:1}20%{opacity:.4}}')
+GY=1088
 S=.4 # size of the cats; each group shrinks toward its own ground line
 small=lambda x,y,g:f'<g transform="translate({x*(1-S):.2f} {y*(1-S):.2f}) scale({S})">{g}</g>'
 o.append(t(X,GY+8,'.'*COLS,MUT))
@@ -121,13 +167,13 @@ RM='@media (prefers-reduced-motion:reduce){*{animation:none!important}}'
 MONO='font-family:"Roboto Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace'
 G=f'<linearGradient id="g"><stop class="c1" stop-color="{VIO}"/><stop class="c2" offset="1" stop-color="{CY}"/></linearGradient>'
 fade=lambda i,a,b:f'<linearGradient id="{i}"><stop stop-color="{BG}" stop-opacity="{a}"/><stop offset="1" stop-color="{BG}" stop-opacity="{b}"/></linearGradient>'
-svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="888" height="888" viewBox="0 0 888 888" role="img" aria-labelledby="t">
+svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="888" height="1114" viewBox="0 0 888 1114" role="img" aria-labelledby="t">
 <title id="t">Mayuri Phad, Assistant System Engineer (AI/ML) at Tata Consultancy Services</title>
 <style>text{{{MONO};font-size:19px}}.s{{font-size:15px}}.n{{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:46px;font-weight:700;letter-spacing:-1px}}
 '''+'\n'.join(css)+f'''
 {RM}</style>
-<defs>{G}{fade("fl",1,0)}{fade("fr",0,1)}<clipPath id="tag"><rect x="{X}" y="106" width="640" height="36"/></clipPath><clipPath id="belt"><rect x="{X}" y="414" width="{W:.1f}" height="92"/></clipPath><clipPath id="belt2"><rect x="{X}" y="562" width="{W:.1f}" height="44"/></clipPath><clipPath id="card"><rect x="2" y="790" width="884" height="96"/></clipPath></defs>
-<rect x="1" y="1" width="886" height="886" fill="{BG}" stroke="{LINE}" stroke-width="2"/>
+<defs>{G}{fade("fl",1,0)}{fade("fr",0,1)}<clipPath id="tag"><rect x="{X}" y="106" width="640" height="36"/></clipPath><clipPath id="belt"><rect x="{X}" y="414" width="{W:.1f}" height="92"/></clipPath><clipPath id="belt2"><rect x="{X}" y="562" width="{W:.1f}" height="44"/></clipPath><clipPath id="card"><rect x="2" y="1024" width="884" height="88"/></clipPath></defs>
+<rect x="1" y="1" width="886" height="1112" fill="{BG}" stroke="{LINE}" stroke-width="2"/>
 <rect width="888" height="5" fill="url(#g)"/>
 <text class="n" x="38" y="92" fill="url(#g)">Hi, I'm Mayuri Phad</text>
 '''+'\n'.join(o)+'\n</svg>\n'
@@ -136,6 +182,6 @@ icons=dict(linkedin=('LinkedIn',px(0,8,5,14,VIO)+px(0,0,5,5,VIO)+px(9,8,5,14,VIO
 for i,(k_,(lab,g)) in enumerate(icons.items()):
     w=round(len(lab)*A+76);c=(VIO,PK,CY)[i]
     open(f'assets/btn-{k_}.svg','w',encoding='utf-8',newline='\n').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="48" viewBox="0 0 {w} 48" role="img" aria-label="{lab}"><style>text{{{MONO};font-size:19px;font-weight:700}}.run{{stroke-dasharray:22 78;animation:run 4s linear infinite}}@keyframes run{{to{{stroke-dashoffset:-100}}}}.i{{animation:i 2.4s ease-in-out {i*.3:.1f}s infinite}}@keyframes i{{0%,50%,100%{{transform:none}}25%{{transform:translateY(-4px)}}}}{RM}</style><rect x="1" y="1" width="{w-2}" height="46" fill="{BG}" stroke="{LINE}" stroke-width="2"/><rect class="run" pathLength="100" x="1" y="1" width="{w-2}" height="46" fill="none" stroke="{c}" stroke-width="2"/><g transform="translate(20 13)"><g class="i">{g}</g></g>{t(56,30,lab,FG)}</svg>\n')
-alt=f"Mayuri Phad, Assistant System Engineer (AI/ML) at Tata Consultancy Services, Pune, India. B.Tech IT, VIIT Pune. Stack: Python, Java, C++, SQL, TypeScript, PyTorch, TensorFlow, Scikit-learn, OpenCV, LangChain, LangGraph, Hugging Face, vector databases, FastAPI, Next.js, Docker, AWS. {PRS} merged open source pull requests across {REPOS} repositories. npm packages: {", ".join(NPM)}. PyPI packages: {", ".join(PYPI)}. {PAPERS} research papers (3 IEEE, 1 Springer)."
+alt=f"Mayuri Phad, Assistant System Engineer (AI/ML) at Tata Consultancy Services, Pune, India. B.Tech IT, VIIT Pune. Stack: Python, Java, C++, SQL, TypeScript, PyTorch, TensorFlow, Scikit-learn, OpenCV, LangChain, LangGraph, Hugging Face, vector databases, FastAPI, Next.js, Docker, AWS. {PRS} merged open source pull requests across {REPOS} repositories. npm packages: {", ".join(NPM)}. PyPI packages: {", ".join(PYPI)}. {DN+DP:,} package downloads in the last month. {PAPERS} research papers (3 IEEE, 1 Springer)."
 url=dict(linkedin='https://www.linkedin.com/in/mayuriphad/',email='mailto:mayuriphad5@gmail.com',portfolio='https://mayuri.tech')
 open('README.md','w',encoding='utf-8',newline='\n').write(f'<p align="center">\n  <img src="./assets/profile-animated.svg" width="640" alt="{alt}" />\n</p>\n\n<p align="center">\n'+'&nbsp;&nbsp;\n'.join(f'  <a href="{url[k_]}"><img src="./assets/btn-{k_}.svg" alt="{v[0]}" height="40" /></a>' for k_,v in icons.items())+'\n</p>\n')
