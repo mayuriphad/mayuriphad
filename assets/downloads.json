@@ -8,10 +8,10 @@
   "vite-build-refresh": 264
  },
  "pypi": {
-  "data-pipeline-doctor": 17,
-  "md-mailer": 46,
-  "ml-project-doctor": 26,
-  "npm2py-inspector": 122,
-  "quick-mock-api": 26
+  "data-pipeline-doctor": 122,
+  "md-mailer": 171,
+  "ml-project-doctor": 212,
+  "npm2py-inspector": 616,
+  "quick-mock-api": 147
  }
 }
