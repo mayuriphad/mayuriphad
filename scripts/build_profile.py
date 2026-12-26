@@ -70,12 +70,20 @@ def rule(y,label,d):
     x=X+(len(label)+1)*A
     o.append(t(X,y,label,CY,extra=' font-weight="700"')+f'<path d="M{x:.0f} {y-6}H{R:.0f}" stroke="{LINE}"/><path class="comet" {D(d)} pathLength="100" d="M{x:.0f} {y-6}H{R:.0f}" stroke="{CY}" stroke-width="2"/>')
 # tagline: typed, held, erased; starts fully typed so a paused image still reads
-ph=["I build RAG and agentic AI applications.","I merge fixes into open source projects.","I explore computer vision and NLP."]
+ph=["teaching machines to think, lowkey","my RAG actually reads the docs","my agents have agents. we're chill","attention is all I need. and chai","merged PRs are my love language","touch grass, then git push"]
 L=[len(p)*A for p in ph]
 o.append('<g clip-path="url(#tag)">'+''.join(t(X,130,p,'#a5a9b3',extra=f' class="p{i}"'+(' opacity="0"' if i else '')) for i,p in enumerate(ph))+f'<g class="cover"><rect x="{X}" y="108" width="640" height="32" fill="{BG}"/><rect class="cur" x="{X+8}" y="114" width="10" height="20" fill="{PK}"/></g></g>')
-k=[(0,L[0]),(24,L[0]),(29,0),(38,L[1]),(58,L[1]),(63,0),(72,L[2]),(91,L[2]),(95,0),(100,L[0])]
-css.append(f'.cover{{transform:translateX({L[0]}px);animation:cover 15s infinite}}@keyframes cover{{'+''.join(f'{p}%{{transform:translateX({x:.1f}px);animation-timing-function:steps(36)}}' for p,x in k)+'}')
-css.append('.p0,.p1,.p2{animation:15s step-end infinite}.p0{animation-name:p0}.p1{animation-name:p1}.p2{animation-name:p2}@keyframes p0{0%{opacity:1}29%{opacity:0}95%,100%{opacity:1}}@keyframes p1{0%{opacity:0}29%{opacity:1}63%{opacity:0}}@keyframes p2{0%{opacity:0}63%{opacity:1}95%{opacity:0}}')
+N=len(ph);SEG=100/N;T=N*4.5 # each line: hold, erase, then the next one types in
+k=[]
+for i in range(N):
+    a=i*SEG;n=len(ph[(i+1)%N])
+    k+=[(a,L[i],1),(a+SEG*.62,L[i],len(ph[i])),(a+SEG*.72,0,n)]
+k.append((100,L[0],1))
+css.append(f'.cover{{transform:translateX({L[0]:.1f}px);animation:cover {T}s infinite}}@keyframes cover{{'+''.join(f'{p:.2f}%{{transform:translateX({x:.1f}px);animation-timing-function:steps({n})}}' for p,x,n in k)+'}')
+for i in range(N):
+    on,off=(i-1)*SEG+SEG*.72,i*SEG+SEG*.72
+    frames=f'0%{{opacity:1}}{off:.2f}%{{opacity:0}}{100+on:.2f}%,100%{{opacity:1}}' if i==0 else f'0%{{opacity:0}}{on:.2f}%{{opacity:1}}{off:.2f}%,100%{{opacity:0}}'
+    css.append(f'.p{i}{{animation:p{i} {T}s step-end infinite}}@keyframes p{i}{{{frames}}}')
 css.append('.cur{animation:cur 1s step-end infinite}@keyframes cur{50%{opacity:0}}')
 # rows: a heart carries each label to its value
 rule(190,'mayuri@neural-core',0)
@@ -149,8 +157,18 @@ for i,(name,n) in enumerate(RANKED[:12]):
 o.append(f'<g clip-path="url(#belt3)"><g transform="translate({X})"><g class="b3">{g}<g transform="translate({x:.1f})">{g}</g></g></g></g>')
 css.append(f'.b3{{animation:b3 64s linear infinite}}@keyframes b3{{from{{transform:translateX({-x:.1f}px)}}to{{transform:none}}}}.tws{{transform-box:fill-box;transform-origin:center;animation:tws 3s ease-in-out infinite}}@keyframes tws{{50%{{transform:rotate(90deg) scale(1.25)}}}}')
 o.append(f'<rect x="{X}" y="1072" width="24" height="44" fill="url(#fl)"/><rect x="{R-50:.0f}" y="1072" width="51" height="44" fill="url(#fr)"/>')
+# a tiny neural network: signals run along the edges and the neurons fire in turn
+layers=[[(572,y) for y in (56,92,128)],[(650,y) for y in (42,76,110,144)],[(728,y) for y in (74,112)]]
+for l,(left,right) in enumerate(zip(layers,layers[1:])):
+    for i,(x1,y1) in enumerate(left):
+        for j,(x2,y2) in enumerate(right):
+            e_=f'd="M{x1} {y1}L{x2} {y2}" pathLength="100"'
+            o.append(f'<path {e_} stroke="{LINE}"/><path class="sig" {D(l*.8+(i*2+j*3)%5*.35)} {e_} stroke="{HUES[(i+j)%3]}" stroke-width="2"/>')
+for l,nodes in enumerate(layers):
+    for i,(x,y) in enumerate(nodes): o.append(f'<circle cx="{x}" cy="{y}" r="6" fill="{BG}" stroke="{HUES[l]}" stroke-width="2"/><circle class="fire" {D(l*.8+i*.25)} cx="{x}" cy="{y}" r="3.5" fill="{HUES[l]}"/>')
+css.append('.sig{stroke-dasharray:14 200;stroke-dashoffset:14;animation:sig 3.2s ease-in-out infinite}@keyframes sig{45%,100%{stroke-dashoffset:-100}}.fire{animation:fire 3.2s ease-in-out infinite}@keyframes fire{0%,40%,100%{opacity:.3}15%{opacity:1}}')
 # extra sky: sparkles and a shooting star
-o.append(''.join(star(x,y,r,HUES[i%4],-i*.45) for i,(x,y,r) in enumerate([(486,34,5),(520,74,6),(598,38,4),(600,92,5),(660,82,7),(690,40,5),(716,104,5),(742,62,7),(782,36,6),(806,84,5),(836,68,5),(536,112,4),(640,140,5),(720,150,4),(80,1142,5),(190,1160,4),(300,1138,6),(410,1156,4),(520,1140,5),(630,1158,5),(730,1140,6),(820,1156,4)])))
+o.append(''.join(star(x,y,r,HUES[i%4],-i*.45) for i,(x,y,r) in enumerate([(486,34,5),(520,74,6),(782,36,6),(806,84,5),(836,68,5),(536,112,4),(80,1142,5),(190,1160,4),(300,1138,6),(410,1156,4),(520,1140,5),(630,1158,5),(730,1140,6),(820,1156,4)])))
 o.append(f'<path class="shoot" d="M470 24l44 16" stroke="{FG}" stroke-width="2" stroke-linecap="round" opacity="0"/>')
 css.append('.shoot{animation:shoot 7s ease-in infinite}@keyframes shoot{0%,70%{opacity:0;transform:none}74%{opacity:1}88%,100%{opacity:0;transform:translate(250px,91px)}}')
 GY=1182
@@ -167,7 +185,7 @@ cat=grid([h+h[::-1] for h in half],CX,CYY,P,dict(F=CR,P=PK,B='#ffb9c9',N='#ff7fa
 eyes=''.join(px(CX+c*P,CYY+36,12,18,'#2b2140')+px(CX+c*P,CYY+36,6,6,'#fff') for c in(4,14))
 lap=px(CX+18,CYY+84,84,30,'#7c5fd6')+px(CX+18,CYY+84,84,4,VIO)+heart(CX+52,CYY+93,3,'#ffd1e0')
 paws=''.join(f'<g class="paw" {D(d)}>{px(CX+c*P,CYY+78,18,14,"#fff3e2")}</g>' for c,d in((5,0),(12,-.4)))
-o.append(''.join(f'<path class="st" {D(d)} d="M{x} {y-8}l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="{c}"/>' for x,y,d,c in((560,52,0,VIO),(618,104,.9,CY),(642,44,1.7,PK),(852,40,.5,CR),(585,150,2.2,PK))))
+o.append(''.join(f'<path class="st" {D(d)} d="M{x} {y-8}l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="{c}"/>' for x,y,d,c in((852,40,.5,CR),)))
 o.append(small(846,184,f'<path class="tail" d="M{CX+100} {CYY+107}h24v-18h12v-24" fill="none" stroke="{CR}" stroke-width="12"/><g class="hd">{cat}<path d="M738 133v5h12v-5v5h12v-5" fill="none" stroke="#8a5a4a" stroke-width="3"/><g class="eye">{eyes}</g></g>{lap}{paws}'))
 o.append(''.join(f'<g opacity="0" class="fl" {D(d)}>{heart(x,132,p,c)}</g>' for x,p,d,c in((774,2,0,PK),(832,2,1.4,VIO),(804,2,2.8,CY))))
 css.append('.st{animation:tw 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}.fl{animation:fl 4.2s ease-out infinite}@keyframes fl{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-44px)}}.eye{animation:bl 4.5s infinite;transform-box:fill-box;transform-origin:50% 70%}@keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}.paw{animation:tap .4s step-end infinite}@keyframes tap{50%{transform:translateY(-6px)}}.tail{animation:wag 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 100%}@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}.hd{animation:hd 1.6s ease-in-out infinite alternate}@keyframes hd{to{transform:translateY(2px)}}')
