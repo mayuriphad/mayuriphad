@@ -5,7 +5,5 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/mayuriphad/"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" height="40" /></a>&nbsp;&nbsp;
   <a href="mailto:mayuriphad5@gmail.com"><img src="./assets/btn-email.svg" alt="Email" height="40" /></a>&nbsp;&nbsp;
-  <a href="https://mayuri.tech"><img src="./assets/btn-portfolio.svg" alt="Portfolio" height="40" /></a>&nbsp;&nbsp;
-  <a href="https://www.npmjs.com/~mayuriphad"><img src="./assets/btn-npm.svg" alt="npm" height="40" /></a>&nbsp;&nbsp;
-  <a href="https://pypi.org/user/mayuriphad/"><img src="./assets/btn-pypi.svg" alt="PyPI" height="40" /></a>
+  <a href="https://mayuri.tech"><img src="./assets/btn-portfolio.svg" alt="Portfolio" height="40" /></a>
 </p>
