@@ -1,17 +1,17 @@
 {
- "day": "2026-12-30",
+ "day": "2026-12-31",
  "npm": {
-  "env-strict-guard": 414,
-  "fetch-race-guard": 382,
-  "shrink-image": 384,
-  "web-input-tools": 271,
-  "vite-build-refresh": 270
+  "env-strict-guard": 419,
+  "fetch-race-guard": 385,
+  "shrink-image": 385,
+  "web-input-tools": 272,
+  "vite-build-refresh": 272
  },
  "pypi": {
-  "data-pipeline-doctor": 123,
-  "md-mailer": 160,
-  "ml-project-doctor": 190,
-  "npm2py-inspector": 609,
-  "quick-mock-api": 144
+  "data-pipeline-doctor": 127,
+  "md-mailer": 168,
+  "ml-project-doctor": 191,
+  "npm2py-inspector": 623,
+  "quick-mock-api": 150
  }
 }
