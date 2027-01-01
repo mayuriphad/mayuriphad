@@ -1,17 +1,17 @@
 {
- "day": "2026-12-31",
+ "day": "2027-01-01",
  "npm": {
-  "env-strict-guard": 419,
+  "env-strict-guard": 420,
   "fetch-race-guard": 385,
-  "shrink-image": 385,
+  "shrink-image": 387,
   "web-input-tools": 272,
   "vite-build-refresh": 272
  },
  "pypi": {
-  "data-pipeline-doctor": 127,
+  "data-pipeline-doctor": 125,
   "md-mailer": 168,
   "ml-project-doctor": 191,
-  "npm2py-inspector": 623,
-  "quick-mock-api": 150
+  "npm2py-inspector": 621,
+  "quick-mock-api": 145
  }
 }
